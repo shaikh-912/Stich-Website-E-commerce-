@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopping Bag — ATELIER NOIR</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#848484",
+            "on-primary-fixed": "#1b1b1b",
+            "on-secondary-fixed-variant": "#474747",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "on-primary-fixed-variant": "#474747",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#4c4546",
+            "secondary-container": "#e2e2e2",
+            "on-secondary": "#ffffff",
+            "primary-container": "#1b1b1b",
+            "primary": "#000000",
+            "surface-variant": "#e2e2e2",
+            "primary-fixed": "#e2e2e2",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#c6c6c6",
+            "tertiary-container": "#1b1b1b",
+            "background": "#f9f9f9",
+            "on-background": "#1a1c1c",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2f3131",
+            "surface-tint": "#5e5e5e",
+            "surface": "#f9f9f9",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-container": "#eeeeee",
+            "on-secondary-container": "#646464",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "inverse-on-surface": "#f1f1f1",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#848484",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-dim": "#dadada",
+            "secondary": "#5e5e5e",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "surface-container-low": "#f3f3f3",
+            "outline": "#7e7576",
+            "outline-variant": "#cfc4c5",
+            "inverse-primary": "#c6c6c6",
+            "secondary-fixed": "#e2e2e2",
+            "on-tertiary-fixed": "#1b1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "label-sm": ["DM Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "headline-xl": ["Playfair Display"],
+            "label-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-sm": ["Playfair Display"],
+            "headline-xl-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "label-md": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="text-headline-md font-headline-md tracking-tight text-primary dark:text-inverse-primary uppercase" href="#">ATELIER NOIR</a>
+<nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">New Arrivals</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Dresses</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Outerwear</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Knitwear</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Tailoring</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Editorial</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center border-b border-outline-variant pb-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2" data-icon="search">search</span>
+<input aria-label="Search" class="bg-transparent border-none p-0 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-28 focus:w-40 transition-all duration-200" placeholder="Search" type="text"/>
+</div>
+<div class="flex items-center gap-5">
+<a aria-label="Favorites" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="favorite">favorite</span>
+</a>
+<a aria-label="Shopping Bag" class="relative text-primary transition-colors duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="shopping_bag" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="absolute -top-1.5 -right-2 bg-primary text-on-primary text-label-sm font-label-sm w-4 h-4 flex items-center justify-center" id="nav-bag-count">3</span>
+</a>
+<a aria-label="Account" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:opacity-80" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-outline-variant pb-6 mb-10 gap-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mb-2">ATELIER NOIR / BAG</p>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary">Shopping Bag <span class="text-on-surface-variant font-body-lg text-body-lg ml-2" id="header-item-count">(3 items)</span></h1>
+</div>
+<a class="text-label-lg font-label-lg text-primary border-b border-primary pb-0.5 self-start sm:self-auto hover:opacity-70 transition-opacity duration-200" href="#">
+        Continue Shopping
+      </a>
+</div>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+<!-- Left Column: Itemized Clothing List -->
+<section aria-label="Shopping Bag Items" class="lg:col-span-8">
+<div class="divide-y divide-outline-variant border-b border-outline-variant" id="cart-items-container">
+<!-- Item 1 -->
+<article class="cart-item py-8 first:pt-0 flex flex-col sm:flex-row gap-6" data-id="1" data-price="680">
+<div class="w-full sm:w-36 aspect-[3/4] bg-surface-container-low shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale" data-alt="A high-fashion monochrome editorial photograph of a structured double-breasted black wool blazer for women, shot on a minimalist pure white studio background with soft, diffused high-key lighting. Crisp tailoring, sharp lapels, and matte wool texture in deep obsidian black and subtle charcoal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlp5EMfauy2-g7EN3JnPiv40FgmZlIl8iVrBOYxq5A4H-A7oNgI4Zu1HlvqpoT1UY63Reeww9KJkBNlE2gzDcGY5H-LH9y-noI6XF1u0mgbMo7V7Te-r0DsmszBjWxFXk27YhYl-JV5NsRUMYwQ6Q4y_lRRkzgg8HaZ9_dUINwrlh4yVhZ1kHosGsdgKUN9qVr6YColP0dl8HK3O8dt2e8Q5L16FkU-TrTMDuOaOA"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start gap-4">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-1">Tailoring</p>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2">Structured Double-Breasted Wool Blazer</h2>
+<div class="flex flex-wrap gap-x-6 gap-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<span>Color: <strong class="font-medium text-primary">Obsidian Black</strong></span>
+<span>Size: <strong class="font-medium text-primary">S (FR 36)</strong></span>
+</div>
+</div>
+<p class="item-line-total text-body-lg font-body-lg text-primary font-medium whitespace-nowrap">$680.00</p>
+</div>
+<div class="flex items-center justify-between mt-6 pt-4">
+<div class="flex items-center border border-outline-variant">
+<button aria-label="Decrease quantity" class="qty-decrease w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="remove">remove</span>
+</button>
+<span class="item-qty w-10 text-center text-body-md font-body-md text-primary select-none">1</span>
+<button aria-label="Increase quantity" class="qty-increase w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+</button>
+</div>
+<button class="remove-item text-label-md font-label-md text-on-surface-variant hover:text-primary border-b border-transparent hover:border-primary pb-0.5 transition-all duration-200 uppercase" type="button">
+                  Remove
+                </button>
+</div>
+</div>
+</article>
+<!-- Item 2 -->
+<article class="cart-item py-8 flex flex-col sm:flex-row gap-6" data-id="2" data-price="490">
+<div class="w-full sm:w-36 aspect-[3/4] bg-surface-container-low shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale" data-alt="A minimalist black-and-white studio fashion photograph of a fluid bias-cut silk maxi dress in deep charcoal, draped on a dress form against a clean light gray backdrop. Soft editorial lighting highlights the luminous sheen and delicate movement of the silk fabric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-5yzVKCSKrdnHRHKOBSkfsM45uQgA8ECZqZJ_DCSYsz9YQJyMkOu1yRmQiNe1Zb_aycmVztrMFkPChnkfZf0hzB5N5ffmZWYQVE5md85nC-8U4yo62zesE6EP45csXSEaFBQ0mYlRuOdPPhJeJeED2kdLfD562KQF9wYn1-o--aoQvBN3ajG2NtQScXkS5cslFJ9c5n6oS8DI-Jku20YtsNtHEmVmOC1_2RGmyxs"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start gap-4">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-1">Dresses</p>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2">Bias-Cut Silk Satin Maxi Dress</h2>
+<div class="flex flex-wrap gap-x-6 gap-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<span>Color: <strong class="font-medium text-primary">Noir</strong></span>
+<span>Size: <strong class="font-medium text-primary">M (FR 38)</strong></span>
+</div>
+</div>
+<p class="item-line-total text-body-lg font-body-lg text-primary font-medium whitespace-nowrap">$490.00</p>
+</div>
+<div class="flex items-center justify-between mt-6 pt-4">
+<div class="flex items-center border border-outline-variant">
+<button aria-label="Decrease quantity" class="qty-decrease w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="remove">remove</span>
+</button>
+<span class="item-qty w-10 text-center text-body-md font-body-md text-primary select-none">1</span>
+<button aria-label="Increase quantity" class="qty-increase w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+</button>
+</div>
+<button class="remove-item text-label-md font-label-md text-on-surface-variant hover:text-primary border-b border-transparent hover:border-primary pb-0.5 transition-all duration-200 uppercase" type="button">
+                  Remove
+                </button>
+</div>
+</div>
+</article>
+<!-- Item 3 -->
+<article class="cart-item py-8 flex flex-col sm:flex-row gap-6" data-id="3" data-price="320">
+<div class="w-full sm:w-36 aspect-[3/4] bg-surface-container-low shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover grayscale" data-alt="A crisp monochrome editorial photograph of a fine-gauge merino wool turtleneck sweater in ivory white, folded and styled on a clean architectural surface. High-contrast studio lighting emphasizes the ribbed collar and ultra-soft knit texture in a minimalist luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjkH355w1rhl_qFPpEiIU-0lNic0ReOfEAyf9xni0j0BMdKRKvjXpducXUzHN_6qfk3yIgIA01NdRdhlnuXDDF6xZ1W8-uSu8UI4IioTz8kRgMRdjS3BedO2N0qnonxQVuGFhOt-wq9_cwL_eT1g66ZSpFmeDzUSsoHQ6lzU7czUv_WfD9h3trGbMN47Z5P4dCXTXzlsL3-7hqmckgWF3kvUETxzuDs2lqe8Zw3B8"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start gap-4">
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-1">Knitwear</p>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-2">Fine-Gauge Merino Turtleneck</h2>
+<div class="flex flex-wrap gap-x-6 gap-y-1 text-body-sm font-body-sm text-on-surface-variant">
+<span>Color: <strong class="font-medium text-primary">Chalk White</strong></span>
+<span>Size: <strong class="font-medium text-primary">S (FR 36)</strong></span>
+</div>
+</div>
+<p class="item-line-total text-body-lg font-body-lg text-primary font-medium whitespace-nowrap">$320.00</p>
+</div>
+<div class="flex items-center justify-between mt-6 pt-4">
+<div class="flex items-center border border-outline-variant">
+<button aria-label="Decrease quantity" class="qty-decrease w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="remove">remove</span>
+</button>
+<span class="item-qty w-10 text-center text-body-md font-body-md text-primary select-none">1</span>
+<button aria-label="Increase quantity" class="qty-increase w-9 h-9 flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+</button>
+</div>
+<button class="remove-item text-label-md font-label-md text-on-surface-variant hover:text-primary border-b border-transparent hover:border-primary pb-0.5 transition-all duration-200 uppercase" type="button">
+                  Remove
+                </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-20 text-center border-b border-outline-variant" id="empty-cart-state">
+<p class="text-headline-md font-headline-md text-primary mb-3">Your shopping bag is empty</p>
+<p class="text-body-md font-body-md text-on-surface-variant mb-8">Explore our latest collection of tailored silhouettes and timeless essentials.</p>
+<a class="inline-block bg-primary text-on-primary text-label-lg font-label-lg uppercase px-8 py-4 hover:bg-primary-container transition-colors duration-200" href="#">
+            Explore New Arrivals
+          </a>
+</div>
+</section>
+<!-- Right Column: Order Summary Card -->
+<aside aria-label="Order Summary" class="lg:col-span-4 lg:sticky lg:top-28">
+<div class="bg-surface-container-low border border-outline-variant p-6 md:p-8">
+<h2 class="text-headline-sm font-headline-sm text-primary pb-4 border-b border-outline-variant mb-6">Order Summary</h2>
+<div class="space-y-4 text-body-md font-body-md">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-primary font-medium" id="summary-subtotal">$1,490.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Shipping Estimate</span>
+<span class="text-primary" id="summary-shipping">Complimentary</span>
+</div>
+<div class="hidden flex justify-between items-center text-primary" id="discount-row">
+<span>Promo Discount (<span id="applied-code-label"></span>)</span>
+<span id="summary-discount">-$0.00</span>
+</div>
+</div>
+<!-- Promo Code Input -->
+<form class="mt-6 pt-6 border-t border-outline-variant" id="promo-form">
+<label class="block text-label-md font-label-md text-primary uppercase mb-2" for="promo-input">Promo Code</label>
+<div class="flex">
+<input class="flex-1 bg-surface-container-lowest border border-outline-variant px-4 py-3 text-body-md font-body-md text-primary placeholder-on-surface-variant focus:outline-none focus:border-primary transition-colors" id="promo-input" placeholder="Enter code (e.g. NOIR10)" type="text"/>
+<button class="bg-surface-container-lowest border border-l-0 border-primary text-primary text-label-lg font-label-lg uppercase px-6 py-3 hover:bg-primary hover:text-on-primary transition-colors duration-200" type="submit">
+                Apply
+              </button>
+</div>
+<p class="hidden mt-2 text-body-sm font-body-sm" id="promo-feedback"></p>
+</form>
+<!-- Total -->
+<div class="mt-6 pt-6 border-t border-outline-variant flex justify-between items-baseline">
+<span class="text-label-lg font-label-lg text-primary uppercase">Total</span>
+<div class="text-right">
+<span class="text-headline-sm font-headline-sm text-primary" id="summary-total">$1,490.00</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Duties &amp; taxes included</p>
+</div>
+</div>
+<!-- Proceed to Checkout CTA -->
+<button class="w-full mt-8 bg-primary text-on-primary text-label-lg font-label-lg uppercase py-4 px-7 hover:bg-primary-container transition-colors duration-200 active:opacity-80" id="checkout-btn" type="button">
+            Proceed to Checkout
+          </button>
+<!-- Trust / Service Notes -->
+<div class="mt-6 pt-6 border-t border-outline-variant space-y-3 text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="local_shipping">local_shipping</span>
+<span>Complimentary express shipping &amp; returns</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="verified_user">verified_user</span>
+<span>Signature ATELIER NOIR garment packaging</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-6">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 ATELIER NOIR. All rights reserved.</p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-6 md:gap-8">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Client Service</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Shipping &amp; Returns</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Terms of Use</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const container = document.getElementById('cart-items-container');
+      const emptyState = document.getElementById('empty-cart-state');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const totalEl = document.getElementById('summary-total');
+      const discountRow = document.getElementById('discount-row');
+      const discountEl = document.getElementById('summary-discount');
+      const appliedCodeLabel = document.getElementById('applied-code-label');
+      const navBagCount = document.getElementById('nav-bag-count');
+      const headerItemCount = document.getElementById('header-item-count');
+      const promoForm = document.getElementById('promo-form');
+      const promoInput = document.getElementById('promo-input');
+      const promoFeedback = document.getElementById('promo-feedback');
+
+      let discountRate = 0;
+
+      function formatCurrency(amount) {
+        return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updateSummary() {
+        const items = container.querySelectorAll('.cart-item');
+        let subtotal = 0;
+        let totalQty = 0;
+
+        items.forEach(item => {
+          const price = parseFloat(item.dataset.price);
+          const qty = parseInt(item.querySelector('.item-qty').textContent, 10);
+          const lineTotal = price * qty;
+          item.querySelector('.item-line-total').textContent = formatCurrency(lineTotal);
+          subtotal += lineTotal;
+          totalQty += qty;
+        });
+
+        const discountAmount = subtotal * discountRate;
+        const total = Math.max(0, subtotal - discountAmount);
+
+        subtotalEl.textContent = formatCurrency(subtotal);
+        totalEl.textContent = formatCurrency(total);
+
+        if (discountRate > 0 && subtotal > 0) {
+          discountRow.classList.remove('hidden');
+          discountEl.textContent = '-' + formatCurrency(discountAmount);
+        } else {
+          discountRow.classList.add('hidden');
+        }
+
+        navBagCount.textContent = totalQty;
+        headerItemCount.textContent = `(${totalQty} ${totalQty === 1 ? 'item' : 'items'})`;
+
+        if (items.length === 0) {
+          container.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          navBagCount.classList.add('hidden');
+        } else {
+          container.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+          navBagCount.classList.remove('hidden');
+        }
+      }
+
+      container.addEventListener('click', (e) => {
+        const decreaseBtn = e.target.closest('.qty-decrease');
+        const increaseBtn = e.target.closest('.qty-increase');
+        const removeBtn = e.target.closest('.remove-item');
+
+        if (decreaseBtn) {
+          const item = decreaseBtn.closest('.cart-item');
+          const qtyEl = item.querySelector('.item-qty');
+          const current = parseInt(qtyEl.textContent, 10);
+          if (current > 1) {
+            qtyEl.textContent = current - 1;
+            updateSummary();
+          }
+        }
+
+        if (increaseBtn) {
+          const item = increaseBtn.closest('.cart-item');
+          const qtyEl = item.querySelector('.item-qty');
+          const current = parseInt(qtyEl.textContent, 10);
+          qtyEl.textContent = current + 1;
+          updateSummary();
+        }
+
+        if (removeBtn) {
+          const item = removeBtn.closest('.cart-item');
+          item.remove();
+          updateSummary();
+        }
+      });
+
+      promoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = promoInput.value.trim().toUpperCase();
+        promoFeedback.classList.remove('hidden', 'text-error', 'text-primary');
+
+        if (code === 'NOIR10') {
+          discountRate = 0.10;
+          appliedCodeLabel.textContent = code;
+          promoFeedback.textContent = '10% editorial privilege applied.';
+          promoFeedback.classList.add('text-primary');
+          updateSummary();
+        } else if (code === '') {
+          promoFeedback.textContent = 'Please enter a promo code.';
+          promoFeedback.classList.add('text-error');
+        } else {
+          discountRate = 0;
+          promoFeedback.textContent = 'Invalid promo code. Try NOIR10.';
+          promoFeedback.classList.add('text-error');
+          updateSummary();
+        }
+      });
+    })();
+  </script>
+</body></html>

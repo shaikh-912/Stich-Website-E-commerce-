@@ -1,0 +1,266 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Entity Validation Blueprints (Pillar 2)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'fullName', 'email', 'phone', 'memberSince', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'fullName', 'email', 'phone', 'memberSince', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 150
+        && data.phone is string && data.phone.size() <= 40
+        && data.memberSince is string && data.memberSince.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBagItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'productId', 'title', 'category', 'price', 'color', 'size', 'qty', 'imageUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'productId', 'title', 'category', 'price', 'color', 'size', 'qty', 'imageUrl', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && isValidId(data.productId) && data.productId.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 40
+        && data.price is number && data.price >= 0 && data.price <= 100000
+        && data.color is string && data.color.size() >= 1 && data.color.size() <= 40
+        && data.size is string && data.size.size() >= 1 && data.size.size() <= 20
+        && data.qty is int && data.qty >= 1 && data.qty <= 99
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWishlistItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'productId', 'title', 'category', 'price', 'selectedSize', 'imageUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'productId', 'title', 'category', 'price', 'selectedSize', 'imageUrl', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && isValidId(data.productId) && data.productId.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 40
+        && data.price is number && data.price >= 0 && data.price <= 100000
+        && data.selectedSize is string && data.selectedSize.size() >= 1 && data.selectedSize.size() <= 20
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAddress(data, userId) {
+      return data.keys().hasAll(['ownerId', 'label', 'firstName', 'lastName', 'address', 'city', 'country', 'postal', 'phone', 'isDefault', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'label', 'firstName', 'lastName', 'address', 'apartment', 'city', 'country', 'postal', 'phone', 'isDefault', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 60
+        && data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 60
+        && data.lastName is string && data.lastName.size() >= 1 && data.lastName.size() <= 60
+        && data.address is string && data.address.size() >= 1 && data.address.size() <= 200
+        && (!('apartment' in data) || (data.apartment is string && data.apartment.size() <= 100))
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 80
+        && data.country is string && data.country.size() >= 1 && data.country.size() <= 40
+        && data.postal is string && data.postal.size() >= 1 && data.postal.size() <= 30
+        && data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 40
+        && data.isDefault is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPaymentMethod(data, userId) {
+      return data.keys().hasAll(['ownerId', 'brand', 'last4', 'expiry', 'cardholder', 'isDefault', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'brand', 'last4', 'expiry', 'cardholder', 'isDefault', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.brand is string && data.brand in ['VISA', 'MC', 'AMEX']
+        && data.last4 is string && data.last4.size() == 4 && data.last4.matches('^[0-9]{4}$')
+        && data.expiry is string && data.expiry.size() >= 4 && data.expiry.size() <= 10
+        && data.cardholder is string && data.cardholder.size() >= 1 && data.cardholder.size() <= 100
+        && data.isDefault is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data, userId) {
+      return data.keys().hasAll(['ownerId', 'orderNumber', 'dateLabel', 'itemsSummary', 'itemCount', 'subtotal', 'shippingCost', 'discountAmount', 'taxAmount', 'total', 'status', 'shippingName', 'shippingAddress', 'deliveryMethod', 'paymentSummary', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'orderNumber', 'dateLabel', 'itemsSummary', 'itemCount', 'subtotal', 'shippingCost', 'discountAmount', 'taxAmount', 'total', 'status', 'shippingName', 'shippingAddress', 'deliveryMethod', 'paymentSummary', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.orderNumber is string && data.orderNumber.size() >= 3 && data.orderNumber.size() <= 30
+        && data.dateLabel is string && data.dateLabel.size() >= 3 && data.dateLabel.size() <= 40
+        && data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 300
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000
+        && data.shippingCost is number && data.shippingCost >= 0 && data.shippingCost <= 5000
+        && data.discountAmount is number && data.discountAmount >= 0 && data.discountAmount <= 500000
+        && data.taxAmount is number && data.taxAmount >= 0 && data.taxAmount <= 100000
+        && data.total is number && data.total >= 0 && data.total <= 600000
+        && data.status is string && data.status in ['Confirmed', 'In Transit', 'Delivered', 'Returned']
+        && data.shippingName is string && data.shippingName.size() >= 1 && data.shippingName.size() <= 120
+        && data.shippingAddress is string && data.shippingAddress.size() >= 1 && data.shippingAddress.size() <= 300
+        && data.deliveryMethod is string && data.deliveryMethod.size() >= 1 && data.deliveryMethod.size() <= 80
+        && data.paymentSummary is string && data.paymentSummary.size() >= 1 && data.paymentSummary.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderItem(data, userId, orderId) {
+      return data.keys().hasAll(['ownerId', 'orderId', 'productId', 'title', 'price', 'color', 'size', 'qty', 'imageUrl'])
+        && data.keys().hasOnly(['ownerId', 'orderId', 'productId', 'title', 'price', 'color', 'size', 'qty', 'imageUrl'])
+        && data.ownerId is string && data.ownerId == userId
+        && data.orderId is string && data.orderId == orderId
+        && isValidId(data.productId) && data.productId.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.price is number && data.price >= 0 && data.price <= 100000
+        && data.color is string && data.color.size() >= 1 && data.color.size() <= 40
+        && data.size is string && data.size.size() >= 1 && data.size.size() <= 20
+        && data.qty is int && data.qty >= 1 && data.qty <= 99
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 600;
+    }
+
+    // 1. Private User Profile (PII Isolation)
+    match /users/{userId}/private/{docId} {
+      allow get: if isValidId(userId) && docId == 'profile' && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && docId == 'profile' && isVerifiedUser() && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && docId == 'profile' && isVerifiedUser() && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'phone', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 2. Shopping Bag
+    match /users/{userId}/bag/{itemId} {
+      allow get: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId)
+        && isValidBagItem(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId)
+        && isValidBagItem(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().productId == existing().productId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['qty', 'size', 'color', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId);
+    }
+
+    // 3. Wishlist
+    match /users/{userId}/wishlist/{itemId} {
+      allow get: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId)
+        && isValidWishlistItem(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId)
+        && isValidWishlistItem(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().productId == existing().productId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['selectedSize', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId);
+    }
+
+    // 4. Saved Addresses
+    match /users/{userId}/addresses/{addressId} {
+      allow get: if isValidId(userId) && isValidId(addressId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(addressId) && isVerifiedUser() && isOwner(userId)
+        && isValidAddress(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(addressId) && isVerifiedUser() && isOwner(userId)
+        && isValidAddress(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'firstName', 'lastName', 'address', 'apartment', 'city', 'country', 'postal', 'phone', 'isDefault', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(addressId) && isVerifiedUser() && isOwner(userId);
+    }
+
+    // 5. Payment Methods
+    match /users/{userId}/paymentMethods/{methodId} {
+      allow get: if isValidId(userId) && isValidId(methodId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(methodId) && isVerifiedUser() && isOwner(userId)
+        && isValidPaymentMethod(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(methodId) && isVerifiedUser() && isOwner(userId)
+        && isValidPaymentMethod(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['isDefault', 'expiry', 'cardholder', 'updatedAt']);
+      allow delete: if isValidId(userId) && isValidId(methodId) && isVerifiedUser() && isOwner(userId);
+    }
+
+    // 6. Orders (with Terminal State Locking)
+    match /users/{userId}/orders/{orderId} {
+      allow get: if isValidId(userId) && isValidId(orderId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidId(orderId) && isVerifiedUser() && isOwner(userId)
+        && isValidOrder(incoming(), userId)
+        && incoming().status == 'Confirmed'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isValidId(orderId) && isVerifiedUser() && isOwner(userId)
+        && isValidOrder(incoming(), userId)
+        && !(existing().status in ['Delivered', 'Returned'])
+        && incoming().ownerId == existing().ownerId
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().total == existing().total
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+
+      // 7. Order Items Subcollection (Master Gate + Atomicity Guarantee)
+      match /items/{itemId} {
+        allow get: if isValidId(userId) && isValidId(orderId) && isValidId(itemId) && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId)/orders/$(orderId));
+        allow list: if isValidId(userId) && isValidId(orderId) && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && exists(/databases/$(database)/documents/users/$(userId)/orders/$(orderId));
+        allow create: if isValidId(userId) && isValidId(orderId) && isValidId(itemId) && isVerifiedUser() && isOwner(userId)
+          && isValidOrderItem(incoming(), userId, orderId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId)/orders/$(orderId));
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

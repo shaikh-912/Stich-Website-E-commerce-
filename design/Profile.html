@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ATELIER NOIR — Account &amp; Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#848484",
+            "on-primary-fixed": "#1b1b1b",
+            "on-secondary-fixed-variant": "#474747",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "on-primary-fixed-variant": "#474747",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#4c4546",
+            "secondary-container": "#e2e2e2",
+            "on-secondary": "#ffffff",
+            "primary-container": "#1b1b1b",
+            "primary": "#000000",
+            "surface-variant": "#e2e2e2",
+            "primary-fixed": "#e2e2e2",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#c6c6c6",
+            "tertiary-container": "#1b1b1b",
+            "background": "#f9f9f9",
+            "on-background": "#1a1c1c",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2f3131",
+            "surface-tint": "#5e5e5e",
+            "surface": "#f9f9f9",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-container": "#eeeeee",
+            "on-secondary-container": "#646464",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "inverse-on-surface": "#f1f1f1",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#848484",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-dim": "#dadada",
+            "secondary": "#5e5e5e",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "surface-container-low": "#f3f3f3",
+            "outline": "#7e7576",
+            "outline-variant": "#cfc4c5",
+            "inverse-primary": "#c6c6c6",
+            "secondary-fixed": "#e2e2e2",
+            "on-tertiary-fixed": "#1b1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "label-sm": ["DM Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "headline-xl": ["Playfair Display"],
+            "label-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-sm": ["Playfair Display"],
+            "headline-xl-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "label-md": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface w-full sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md tracking-tight text-primary dark:text-inverse-primary uppercase font-bold" href="#">
+        ATELIER NOIR
+      </a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">New Arrivals</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Dresses</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Outerwear</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Knitwear</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Tailoring</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Editorial</a>
+</nav>
+<!-- Right Actions: Search + Trailing Icons -->
+<div class="flex items-center space-x-6">
+<div class="hidden lg:flex items-center border-b border-outline-variant pb-1">
+<span class="material-symbols-outlined text-on-surface-variant mr-2 text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-0 p-0 text-body-sm font-body-sm text-primary placeholder-on-surface-variant focus:ring-0 w-28 focus:w-40 transition-all duration-200" placeholder="Search" type="text"/>
+</div>
+<div class="flex items-center space-x-5">
+<button aria-label="Favorites" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:opacity-80" type="button">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Shopping Bag" class="text-on-surface-variant hover:text-primary transition-colors duration-200 active:opacity-80 relative" type="button">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button aria-label="Account" class="text-primary border-b border-primary pb-0.5 transition-colors duration-200 active:opacity-80" type="button">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
+<!-- Page Header -->
+<div class="mb-10 pb-6 border-b border-outline-variant flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mb-2">Client Account</p>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary">Welcome, Camille</h1>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Member since October 2023</p>
+</div>
+<!-- 12-Column Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Left Sidebar Navigation (3 cols) -->
+<aside class="lg:col-span-3">
+<nav aria-label="Account Navigation" class="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible border-b lg:border-b-0 border-outline-variant pb-2 lg:pb-0 gap-6 lg:gap-0">
+<a class="whitespace-nowrap py-3 lg:border-b lg:border-outline-variant text-label-lg font-label-lg text-primary flex items-center justify-between group" href="#account-details">
+<span class="border-b border-primary pb-0.5 lg:border-b-0 lg:pb-0">Account Details</span>
+<span class="hidden lg:inline-block material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="whitespace-nowrap py-3 lg:border-b lg:border-outline-variant text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200 flex items-center justify-between" href="#order-history">
+<span>Order History</span>
+</a>
+<a class="whitespace-nowrap py-3 lg:border-b lg:border-outline-variant text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200 flex items-center justify-between" href="#saved-addresses">
+<span>Saved Addresses</span>
+</a>
+<a class="whitespace-nowrap py-3 lg:border-b lg:border-outline-variant text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200 flex items-center justify-between" href="#payment-methods">
+<span>Payment Methods</span>
+</a>
+<a class="whitespace-nowrap py-3 text-label-lg font-label-lg text-on-surface-variant hover:text-primary transition-colors duration-200 flex items-center justify-between lg:mt-4" href="#sign-out">
+<span>Sign Out</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area (9 cols) -->
+<div class="lg:col-span-9 space-y-16">
+<!-- Personal Profile Information -->
+<section class="bg-surface-container-lowest border border-outline-variant p-6 md:p-8" id="account-details">
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-outline-variant">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary">Personal Information</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Manage your personal details and contact preferences.</p>
+</div>
+<button class="bg-surface-container-lowest border border-primary text-primary text-label-lg font-label-lg uppercase px-6 py-3 hover:bg-primary hover:text-on-primary transition-colors duration-200" id="edit-profile-btn" type="button">
+              Edit
+            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="profile-display">
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mb-1">Full Name</p>
+<p class="text-body-lg font-body-lg text-primary" id="display-name">Camille Laurent</p>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mb-1">Email Address</p>
+<p class="text-body-lg font-body-lg text-primary" id="display-email">camille.laurent@atelier-client.com</p>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase mb-1">Phone Number</p>
+<p class="text-body-lg font-body-lg text-primary" id="display-phone">+33 6 12 45 78 90</p>
+</div>
+</div>
+<!-- Inline Edit Form (Hidden by default) -->
+<form class="hidden grid-cols-1 md:grid-cols-3 gap-6" id="profile-edit-form">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant uppercase mb-2" for="input-name">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-body-md font-body-md text-primary focus:border-primary focus:ring-0" id="input-name" type="text" value="Camille Laurent"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant uppercase mb-2" for="input-email">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-body-md font-body-md text-primary focus:border-primary focus:ring-0" id="input-email" type="email" value="camille.laurent@atelier-client.com"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant uppercase mb-2" for="input-phone">Phone Number</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant px-4 py-3 text-body-md font-body-md text-primary focus:border-primary focus:ring-0" id="input-phone" type="tel" value="+33 6 12 45 78 90"/>
+</div>
+<div class="md:col-span-3 flex items-center justify-end gap-4 pt-2">
+<button class="text-label-lg font-label-lg text-on-surface-variant hover:text-primary uppercase px-4 py-3 transition-colors" id="cancel-edit-btn" type="button">
+                Cancel
+              </button>
+<button class="bg-primary text-on-primary text-label-lg font-label-lg uppercase px-7 py-3.5 hover:bg-primary-container transition-colors" type="submit">
+                Save Changes
+              </button>
+</div>
+</form>
+</section>
+<!-- Order History Table -->
+<section id="order-history">
+<div class="flex items-end justify-between mb-6">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary">Order History</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Recent acquisitions from ATELIER NOIR.</p>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant uppercase">4 Orders</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant uppercase">Order</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant uppercase">Date</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant uppercase">Items</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant uppercase">Status</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant uppercase text-right">Total</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-5 px-6 text-body-md font-body-md text-primary font-medium">#AN-8492</td>
+<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">Feb 14, 2025</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary">Structured Wool Trench Coat, Silk Bias Slip Dress</td>
+<td class="py-5 px-6">
+<span class="inline-block border border-primary bg-primary text-on-primary px-2.5 py-1 text-label-sm font-label-sm uppercase">
+                      Delivered
+                    </span>
+</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary text-right">$1,840.00</td>
+<td class="py-5 px-6 text-right">
+<a class="text-label-lg font-label-lg text-primary border-b border-primary pb-0.5 hover:opacity-70 transition-opacity" href="#">View Details</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-5 px-6 text-body-md font-body-md text-primary font-medium">#AN-8310</td>
+<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">Jan 28, 2025</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary">Cashmere Mock-Neck Sweater</td>
+<td class="py-5 px-6">
+<span class="inline-block border border-outline-variant bg-surface-container-lowest text-primary px-2.5 py-1 text-label-sm font-label-sm uppercase">
+                      In Transit
+                    </span>
+</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary text-right">$620.00</td>
+<td class="py-5 px-6 text-right">
+<a class="text-label-lg font-label-lg text-primary border-b border-primary pb-0.5 hover:opacity-70 transition-opacity" href="#">View Details</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-5 px-6 text-body-md font-body-md text-primary font-medium">#AN-7904</td>
+<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">Dec 09, 2024</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary">Double-Breasted Tailored Blazer, Pleated Wide Trousers</td>
+<td class="py-5 px-6">
+<span class="inline-block border border-primary bg-primary text-on-primary px-2.5 py-1 text-label-sm font-label-sm uppercase">
+                      Delivered
+                    </span>
+</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary text-right">$1,490.00</td>
+<td class="py-5 px-6 text-right">
+<a class="text-label-lg font-label-lg text-primary border-b border-primary pb-0.5 hover:opacity-70 transition-opacity" href="#">View Details</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="py-5 px-6 text-body-md font-body-md text-primary font-medium">#AN-7412</td>
+<td class="py-5 px-6 text-body-md font-body-md text-on-surface-variant">Oct 19, 2024</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary">Asymmetric Satin Midi Skirt</td>
+<td class="py-5 px-6">
+<span class="inline-block border border-outline-variant bg-surface-container text-on-surface-variant px-2.5 py-1 text-label-sm font-label-sm uppercase">
+                      Returned
+                    </span>
+</td>
+<td class="py-5 px-6 text-body-md font-body-md text-primary text-right">$540.00</td>
+<td class="py-5 px-6 text-right">
+<a class="text-label-lg font-label-lg text-primary border-b border-primary pb-0.5 hover:opacity-70 transition-opacity" href="#">View Details</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-6">
+<div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+<span class="text-headline-sm font-headline-sm tracking-tight text-primary dark:text-inverse-primary uppercase">ATELIER NOIR</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 ATELIER NOIR. All rights reserved.</p>
+</div>
+<nav class="flex flex-wrap justify-center items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Client Service</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Shipping &amp; Returns</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Terms of Use</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    const editBtn = document.getElementById('edit-profile-btn');
+    const cancelBtn = document.getElementById('cancel-edit-btn');
+    const displayBlock = document.getElementById('profile-display');
+    const editForm = document.getElementById('profile-edit-form');
+
+    editBtn.addEventListener('click', () => {
+      displayBlock.classList.add('hidden');
+      editForm.classList.remove('hidden');
+      editForm.classList.add('grid');
+      editBtn.classList.add('hidden');
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      editForm.classList.add('hidden');
+      editForm.classList.remove('grid');
+      displayBlock.classList.remove('hidden');
+      editBtn.classList.remove('hidden');
+    });
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('display-name').textContent = document.getElementById('input-name').value;
+      document.getElementById('display-email').textContent = document.getElementById('input-email').value;
+      document.getElementById('display-phone').textContent = document.getElementById('input-phone').value;
+      editForm.classList.add('hidden');
+      editForm.classList.remove('grid');
+      displayBlock.classList.remove('hidden');
+      editBtn.classList.remove('hidden');
+    });
+  </script>
+</body></html>

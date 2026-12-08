@@ -1,0 +1,6 @@
+{
+  "name": "ATELIER NOIR",
+  "description": "Contemporary women's editorial fashion boutique featuring monochrome architectural tailoring, silk silhouettes, and quiet luxury essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

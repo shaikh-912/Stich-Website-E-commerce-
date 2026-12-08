@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ATELIER NOIR — Sign In</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#848484",
+            "on-primary-fixed": "#1b1b1b",
+            "on-secondary-fixed-variant": "#474747",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "on-primary-fixed-variant": "#474747",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#4c4546",
+            "secondary-container": "#e2e2e2",
+            "on-secondary": "#ffffff",
+            "primary-container": "#1b1b1b",
+            "primary": "#000000",
+            "surface-variant": "#e2e2e2",
+            "primary-fixed": "#e2e2e2",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#c6c6c6",
+            "tertiary-container": "#1b1b1b",
+            "background": "#f9f9f9",
+            "on-background": "#1a1c1c",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2f3131",
+            "surface-tint": "#5e5e5e",
+            "surface": "#f9f9f9",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-container": "#eeeeee",
+            "on-secondary-container": "#646464",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "inverse-on-surface": "#f1f1f1",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#848484",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-dim": "#dadada",
+            "secondary": "#5e5e5e",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "surface-container-low": "#f3f3f3",
+            "outline": "#7e7576",
+            "outline-variant": "#cfc4c5",
+            "inverse-primary": "#c6c6c6",
+            "secondary-fixed": "#e2e2e2",
+            "on-tertiary-fixed": "#1b1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "label-sm": ["DM Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "headline-xl": ["Playfair Display"],
+            "label-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-sm": ["Playfair Display"],
+            "headline-xl-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "label-md": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col lg:flex-row">
+<!-- Left Column: Monochrome Editorial Fashion Photograph -->
+<section class="relative w-full lg:w-1/2 h-64 sm:h-80 lg:h-auto lg:min-h-screen bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover object-center grayscale" data-alt="A striking black-and-white high-fashion editorial portrait of a woman wearing a structured, minimalist tailored wool coat in a quiet architectural studio. Soft, directional natural light sculpts the sharp lapels and draped fabric, creating deep shadows and luminous highlights. The aesthetic is timeless, restrained, and gallery-like, strictly adhering to a crisp monochrome palette of pure blacks, soft grays, and clean whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBro350Xfi1h93tpL1puog2JZAZiPAeezwgVvHWXVSXxNfqQXyQLx5YMz6i9HBWtJ6R55_DIVTK1wgofEHaoipnzAF_7Ft_Lf62bubCnzs1TkNZL0PjSeFUU9RQaFGzY1u7q9tHfAeAc2MRqBBhc9xHhfHcZ0p0MO-EBDWpRCrjMPkYUqeqY-ULPrxQYDOnccRp3MQv7aTAPUcgmuzMXTWWH-X-bKaz7_aCW1V5ZXs"/>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+<div class="absolute top-6 left-6 lg:top-8 lg:left-8">
+<a class="font-headline-md text-headline-md tracking-tight text-on-primary uppercase" href="#">
+        ATELIER NOIR
+      </a>
+</div>
+<div class="hidden lg:block absolute bottom-8 left-8 right-8">
+<p class="font-label-sm text-label-sm uppercase text-on-primary/80">
+        Autumn / Winter Collection
+      </p>
+<p class="font-body-sm text-body-sm text-on-primary/90 mt-1">
+        Quiet luxury tailored for the modern silhouette.
+      </p>
+</div>
+</section>
+<!-- Right Column: Minimalist Authentication Form -->
+<main class="w-full lg:w-1/2 flex flex-col justify-between px-6 py-10 sm:px-12 lg:px-20 lg:py-12 bg-surface-container-lowest">
+<!-- Top Utility Bar -->
+<div class="flex justify-between items-center w-full max-w-md mx-auto">
+<a class="inline-flex items-center gap-2 font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Return to Store</span>
+</a>
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Client Access</span>
+</div>
+<!-- Centered Form Container -->
+<div class="w-full max-w-md mx-auto my-auto py-10">
+<!-- Mode Toggle Tabs -->
+<div aria-label="Authentication mode" class="flex border-b border-outline-variant mb-8" role="tablist">
+<button aria-selected="true" class="flex-1 pb-3 text-left font-label-lg text-label-lg uppercase text-primary border-b border-primary transition-colors duration-200" id="tab-signin" role="tab" type="button">
+          Sign In
+        </button>
+<button aria-selected="false" class="flex-1 pb-3 text-right font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-primary transition-colors duration-200" id="tab-create" role="tab" type="button">
+          Create Account
+        </button>
+</div>
+<!-- Heading -->
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile lg:font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-primary" id="auth-heading">
+          Welcome Back
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2" id="auth-subheading">
+          Enter your credentials to access your private wardrobe and order history.
+        </p>
+</div>
+<!-- Form -->
+<form class="space-y-6" id="auth-form" novalidate="">
+<!-- Full Name (Create Account only) -->
+<div class="hidden space-y-2" id="field-name">
+<label class="block font-label-md text-label-md uppercase text-primary" for="full-name">
+            Full Name
+          </label>
+<input autocomplete="name" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-none px-4 py-3 font-body-md text-body-md text-primary placeholder:text-on-surface-variant/60 transition-colors duration-200" id="full-name" name="name" placeholder="Elena Vance" type="text"/>
+</div>
+<!-- Email Input -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md uppercase text-primary" for="email">
+            Email Address
+          </label>
+<input autocomplete="email" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-none px-4 py-3 font-body-md text-body-md text-primary placeholder:text-on-surface-variant/60 transition-colors duration-200" id="email" name="email" placeholder="client@ateliernoir.com" required="" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="block font-label-md text-label-md uppercase text-primary" for="password">
+              Password
+            </label>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline underline-offset-4 transition-colors duration-200" href="#" id="forgot-password-link">
+              Forgot Password?
+            </a>
+</div>
+<div class="relative">
+<input autocomplete="current-password" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-0 rounded-none px-4 py-3 pr-12 font-body-md text-body-md text-primary placeholder:text-on-surface-variant/60 transition-colors duration-200" id="password" name="password" placeholder="••••••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="toggle-password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms Checkbox (Create Account only) -->
+<div class="hidden pt-1" id="field-terms">
+<label class="flex items-start gap-3 cursor-pointer">
+<input class="mt-0.5 h-4 w-4 rounded-none border border-primary text-primary focus:ring-0 focus:ring-offset-0" id="terms" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+              I agree to the <a class="text-primary underline underline-offset-4" href="#">Terms of Use</a> and <a class="text-primary underline underline-offset-4" href="#">Privacy Policy</a>.
+            </span>
+</label>
+</div>
+<!-- Primary Submit Button -->
+<div class="pt-2">
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase px-7 py-3.5 rounded-none hover:bg-primary-container active:opacity-80 transition-all duration-200" id="submit-btn" type="submit">
+            Sign In
+          </button>
+</div>
+</form>
+<!-- Secondary Switch Prompt -->
+<div class="mt-8 pt-6 border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="switch-prompt">
+          New to ATELIER NOIR?
+        </span>
+<button class="font-label-md text-label-md uppercase text-primary underline underline-offset-4 hover:opacity-70 transition-opacity duration-200" id="switch-action" type="button">
+          Create Account
+        </button>
+</div>
+</div>
+<!-- Minimal Footer Note -->
+<div class="w-full max-w-md mx-auto pt-4 flex items-center justify-between text-on-surface-variant">
+<span class="font-body-sm text-body-sm">© 2025 ATELIER NOIR</span>
+<a class="font-body-sm text-body-sm hover:text-primary transition-colors duration-200" href="#">Client Service</a>
+</div>
+</main>
+<script>
+    (function () {
+      const tabSignIn = document.getElementById('tab-signin');
+      const tabCreate = document.getElementById('tab-create');
+      const authHeading = document.getElementById('auth-heading');
+      const authSubheading = document.getElementById('auth-subheading');
+      const fieldName = document.getElementById('field-name');
+      const fieldTerms = document.getElementById('field-terms');
+      const forgotLink = document.getElementById('forgot-password-link');
+      const submitBtn = document.getElementById('submit-btn');
+      const switchPrompt = document.getElementById('switch-prompt');
+      const switchAction = document.getElementById('switch-action');
+      const passwordInput = document.getElementById('password');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+      let mode = 'signin';
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const isSignIn = mode === 'signin';
+
+        tabSignIn.setAttribute('aria-selected', String(isSignIn));
+        tabCreate.setAttribute('aria-selected', String(!isSignIn));
+
+        if (isSignIn) {
+          tabSignIn.className = 'flex-1 pb-3 text-left font-label-lg text-label-lg uppercase text-primary border-b border-primary transition-colors duration-200';
+          tabCreate.className = 'flex-1 pb-3 text-right font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-primary transition-colors duration-200';
+          authHeading.textContent = 'Welcome Back';
+          authSubheading.textContent = 'Enter your credentials to access your private wardrobe and order history.';
+          fieldName.classList.add('hidden');
+          fieldTerms.classList.add('hidden');
+          forgotLink.classList.remove('hidden');
+          submitBtn.textContent = 'Sign In';
+          switchPrompt.textContent = 'New to ATELIER NOIR?';
+          switchAction.textContent = 'Create Account';
+        } else {
+          tabCreate.className = 'flex-1 pb-3 text-right font-label-lg text-label-lg uppercase text-primary border-b border-primary transition-colors duration-200';
+          tabSignIn.className = 'flex-1 pb-3 text-left font-label-lg text-label-lg uppercase text-on-surface-variant hover:text-primary transition-colors duration-200';
+          authHeading.textContent = 'Create Account';
+          authSubheading.textContent = 'Join ATELIER NOIR for early access to seasonal collections and private appointments.';
+          fieldName.classList.remove('hidden');
+          fieldTerms.classList.remove('hidden');
+          forgotLink.classList.add('hidden');
+          submitBtn.textContent = 'Create Account';
+          switchPrompt.textContent = 'Already have an account?';
+          switchAction.textContent = 'Sign In';
+        }
+      }
+
+      tabSignIn.addEventListener('click', function () {
+        setMode('signin');
+      });
+
+      tabCreate.addEventListener('click', function () {
+        setMode('create');
+      });
+
+      switchAction.addEventListener('click', function () {
+        setMode(mode === 'signin' ? 'create' : 'signin');
+      });
+
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+</body></html>

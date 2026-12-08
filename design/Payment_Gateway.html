@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout — ATELIER NOIR</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#848484",
+            "on-primary-fixed": "#1b1b1b",
+            "on-secondary-fixed-variant": "#474747",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "on-primary-fixed-variant": "#474747",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#4c4546",
+            "secondary-container": "#e2e2e2",
+            "on-secondary": "#ffffff",
+            "primary-container": "#1b1b1b",
+            "primary": "#000000",
+            "surface-variant": "#e2e2e2",
+            "primary-fixed": "#e2e2e2",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#c6c6c6",
+            "tertiary-container": "#1b1b1b",
+            "background": "#f9f9f9",
+            "on-background": "#1a1c1c",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2f3131",
+            "surface-tint": "#5e5e5e",
+            "surface": "#f9f9f9",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-container": "#eeeeee",
+            "on-secondary-container": "#646464",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "inverse-on-surface": "#f1f1f1",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#848484",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-dim": "#dadada",
+            "secondary": "#5e5e5e",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "surface-container-low": "#f3f3f3",
+            "outline": "#7e7576",
+            "outline-variant": "#cfc4c5",
+            "inverse-primary": "#c6c6c6",
+            "secondary-fixed": "#e2e2e2",
+            "on-tertiary-fixed": "#1b1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "label-sm": ["DM Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "headline-xl": ["Playfair Display"],
+            "label-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-sm": ["Playfair Display"],
+            "headline-xl-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "label-md": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    input[type="radio"]:checked + label .radio-box {
+      border-color: #000000;
+      background-color: #000000;
+    }
+    input[type="radio"]:checked + label .radio-inner {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary">
+<!-- Minimal Distraction-Free Checkout Header -->
+<header class="w-full bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-5">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200 flex items-center gap-2 font-label-md text-label-md uppercase" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="hidden sm:inline">Return to Bag</span>
+</a>
+<a class="text-headline-md font-headline-md tracking-tight text-primary uppercase" href="#">ATELIER NOIR</a>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="hidden sm:inline">Secure Checkout</span>
+</div>
+</div>
+</header>
+<!-- Main Checkout Content -->
+<main class="w-full max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+<!-- Left Column: Step-by-Step Checkout Form -->
+<div class="lg:col-span-7 space-y-10">
+<!-- Breadcrumb / Progress Steps -->
+<nav aria-label="Checkout progress" class="flex items-center gap-3 font-label-md text-label-md uppercase pb-4 border-b border-outline-variant">
+<span class="text-primary">01. Shipping</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary">02. Delivery</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary">03. Payment</span>
+</nav>
+<!-- Express Checkout Option -->
+<section aria-labelledby="express-heading" class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg uppercase text-primary" id="express-heading">Express Checkout</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Instant one-tap payment</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<button class="w-full bg-primary text-on-primary py-3.5 px-6 rounded-none font-label-lg text-label-lg uppercase tracking-widest hover:bg-primary-container transition-colors duration-200 flex items-center justify-center gap-2" onclick="selectExpress('Apple Pay')" type="button">
+<span class="material-symbols-outlined text-[18px]">phone_iphone</span>
+<span>Apple Pay</span>
+</button>
+<button class="w-full bg-surface-container-lowest text-primary border border-primary py-3.5 px-6 rounded-none font-label-lg text-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-200 flex items-center justify-center gap-2" onclick="selectExpress('Atelier Express')" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Express Pay</span>
+</button>
+</div>
+<div class="relative flex py-3 items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-sm text-label-sm uppercase text-on-surface-variant">Or continue below</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+</section>
+<form class="space-y-12" id="checkout-form" onsubmit="handleOrderSubmit(event)">
+<!-- Step 1: Contact & Shipping Address -->
+<section aria-labelledby="shipping-heading" class="space-y-6">
+<div class="flex items-baseline justify-between border-b border-outline-variant pb-3">
+<h1 class="font-headline-sm text-headline-sm text-primary" id="shipping-heading">1. Shipping Address</h1>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All fields required unless noted</span>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="email">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="email" name="email" placeholder="claire.dubois@example.com" required="" type="email"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="first-name">First Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="first-name" name="first-name" placeholder="Claire" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="last-name">Last Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="last-name" name="last-name" placeholder="Dubois" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="address">Street Address</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="address" name="address" placeholder="24 Rue du Faubourg Saint-Honoré" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="apartment">Apartment, Suite, Unit <span class="text-on-surface-variant font-body-sm normal-case">(Optional)</span></label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="apartment" name="apartment" placeholder="Suite 4B" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="city">City</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="city" name="city" placeholder="Paris" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="country">Country / Region</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors" id="country" name="country">
+<option value="FR">France</option>
+<option value="US">United States</option>
+<option value="UK">United Kingdom</option>
+<option value="IT">Italy</option>
+<option value="JP">Japan</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="postal">Postal Code</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="postal" name="postal" placeholder="75008" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="phone">Phone Number</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="phone" name="phone" placeholder="+33 1 42 68 55 00" required="" type="tel"/>
+</div>
+</div>
+</section>
+<!-- Step 2: Delivery Method -->
+<section aria-labelledby="delivery-heading" class="space-y-6">
+<div class="flex items-baseline justify-between border-b border-outline-variant pb-3">
+<h2 class="font-headline-sm text-headline-sm text-primary" id="delivery-heading">2. Delivery Method</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Signature required upon arrival</span>
+</div>
+<div class="space-y-3">
+<!-- Option 1 -->
+<div>
+<input checked="" class="sr-only" id="delivery-standard" name="delivery" onchange="updateShipping(0)" type="radio" value="0"/>
+<label class="flex items-center justify-between p-4 border border-primary bg-surface-container-lowest cursor-pointer transition-colors" for="delivery-standard">
+<div class="flex items-center gap-4">
+<span class="radio-box w-4 h-4 border border-primary flex items-center justify-center rounded-none">
+<span class="radio-inner w-2 h-2 bg-on-primary opacity-0"></span>
+</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">Complimentary Atelier Standard</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3–5 business days • Carbon-neutral courier</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg uppercase text-primary">Free</span>
+</label>
+</div>
+<!-- Option 2 -->
+<div>
+<input class="sr-only" id="delivery-express" name="delivery" onchange="updateShipping(25)" type="radio" value="25"/>
+<label class="flex items-center justify-between p-4 border border-outline-variant hover:border-primary bg-surface-container-lowest cursor-pointer transition-colors" for="delivery-express">
+<div class="flex items-center gap-4">
+<span class="radio-box w-4 h-4 border border-outline flex items-center justify-center rounded-none">
+<span class="radio-inner w-2 h-2 bg-on-primary opacity-0"></span>
+</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">Express Air Courier</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1–2 business days • Priority handling</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg uppercase text-primary">$25.00</span>
+</label>
+</div>
+<!-- Option 3 -->
+<div>
+<input class="sr-only" id="delivery-concierge" name="delivery" onchange="updateShipping(45)" type="radio" value="45"/>
+<label class="flex items-center justify-between p-4 border border-outline-variant hover:border-primary bg-surface-container-lowest cursor-pointer transition-colors" for="delivery-concierge">
+<div class="flex items-center gap-4">
+<span class="radio-box w-4 h-4 border border-outline flex items-center justify-center rounded-none">
+<span class="radio-inner w-2 h-2 bg-on-primary opacity-0"></span>
+</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">Same-Day White Glove Concierge</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Arrives today by 8:00 PM • Garment bag presentation</p>
+</div>
+</div>
+<span class="font-label-lg text-label-lg uppercase text-primary">$45.00</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Step 3: Payment Method -->
+<section aria-labelledby="payment-heading" class="space-y-6">
+<div class="flex items-baseline justify-between border-b border-outline-variant pb-3">
+<h2 class="font-headline-sm text-headline-sm text-primary" id="payment-heading">3. Payment Method</h2>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm uppercase">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>256-Bit SSL Encrypted</span>
+</div>
+</div>
+<!-- Payment Type Selector -->
+<div class="border border-primary bg-surface-container-lowest">
+<div class="flex items-center justify-between p-4 border-b border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary">credit_card</span>
+<span class="font-label-lg text-label-lg uppercase text-primary">Credit or Debit Card</span>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm uppercase text-on-surface-variant">
+<span>VISA</span>
+<span>•</span>
+<span>MC</span>
+<span>•</span>
+<span>AMEX</span>
+</div>
+</div>
+<div class="p-5 space-y-4">
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="card-number">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="card-number" maxlength="19" name="card-number" placeholder="0000 0000 0000 0000" required="" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">lock</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="card-expiry">Expiration Date</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="card-expiry" maxlength="5" name="card-expiry" placeholder="MM / YY" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="card-cvv">Security Code (CVV)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="card-cvv" maxlength="4" name="card-cvv" placeholder="123" required="" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="card-name">Name on Card</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors" id="card-name" name="card-name" placeholder="CLAIRE DUBOIS" required="" type="text"/>
+</div>
+<div class="pt-2 flex items-center gap-3">
+<input checked="" class="w-4 h-4 rounded-none border-primary text-primary focus:ring-0" id="billing-same" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface" for="billing-same">Billing address is the same as shipping address</label>
+</div>
+</div>
+</div>
+</section>
+</form>
+</div>
+<!-- Right Column: Sticky Order Summary -->
+<aside class="lg:col-span-5 lg:sticky lg:top-8 bg-surface-container-low border border-outline-variant p-6 md:p-8 space-y-6">
+<div class="flex items-baseline justify-between border-b border-outline-variant pb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Order Summary</h2>
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">2 Items</span>
+</div>
+<!-- Order Items -->
+<div class="space-y-5 divide-y divide-outline-variant">
+<!-- Item 1 -->
+<div class="flex gap-4 pt-1">
+<div class="w-20 aspect-[3/4] bg-surface-container flex-shrink-0 overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Minimalist high-fashion editorial studio photograph of a tailored black double-breasted wool blazer for women, sharp architectural shoulders, crisp monochrome aesthetic on a pure light gray studio background, soft diffused lighting, luxury womenswear e-commerce product shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzhmdDnqb9iEXH-OmezFNWOPCL8NhgwUDBaR-umNpDfpqfKn5_BD7GKG7foQyE7UeDI123jbPYfaR0IKLZxJaWwOwx77uso0U04Ys5OrYxrZFs4Ei3dcA53PK8SYjK27e0ZIg_IYr2pKagFwZ5V6W2cotZMVjyvdnVLrba3DDQVNqVb2mW2dUgkl4ZtdYnSlxT-Xnco622w-f7P0msRy6xtiaQ4pQKLccNaSjBhMQ"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h3 class="font-body-md text-body-md text-primary font-medium">Architectural Wool Blazer</h3>
+<span class="font-body-md text-body-md text-primary">$890.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Obsidian Black • Size FR 36</p>
+</div>
+<p class="font-label-sm text-label-sm uppercase text-on-surface-variant">Qty: 1</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4 pt-5">
+<div class="w-20 aspect-[3/4] bg-surface-container flex-shrink-0 overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Minimalist luxury fashion photograph of a floor-length bias-cut black silk slip dress for women, fluid fabric drape, high-contrast monochrome editorial style on a clean neutral light background, soft studio lighting, contemporary womenswear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYMsCuq7hM9jFoX2wKvmEUwleS0QU9z7Yv1E6TKPpjSJzIeRligULSshOPrmrS9PlQ377XGjkdrC5Nbha_QPcbpi3Xp0VMSpQ2WNyUT4QFvC4hwEHUitLuGKWWxwv_V2Jae40MmwZzVQURijYhB-QBV8cakmjg-NDbeKw4hvbpVZZ2ZUBIDvd3u3vf9w_ikNaudGemK1x1oICUR-A2al6PTi2JJM902gShBMYnwpo"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h3 class="font-body-md text-body-md text-primary font-medium">Bias-Cut Silk Slip Dress</h3>
+<span class="font-body-md text-body-md text-primary">$640.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Noir • Size FR 36</p>
+</div>
+<p class="font-label-sm text-label-sm uppercase text-on-surface-variant">Qty: 1</p>
+</div>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="pt-4 border-t border-outline-variant">
+<label class="block font-label-md text-label-md uppercase text-on-surface mb-2" for="promo">Gift Card or Promo Code</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-none px-3.5 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary" id="promo" placeholder="Enter code" type="text"/>
+<button class="px-5 py-2.5 border border-primary bg-surface-container-lowest text-primary font-label-md text-label-md uppercase hover:bg-primary hover:text-on-primary transition-colors duration-200 rounded-none" type="button">Apply</button>
+</div>
+</div>
+<!-- Cost Breakdown -->
+<div class="space-y-3 pt-4 border-t border-outline-variant font-body-md text-body-md">
+<div class="flex justify-between text-on-surface-variant">
+<span>Subtotal</span>
+<span class="text-on-surface">$1,530.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Shipping</span>
+<span class="text-on-surface" id="summary-shipping">Free</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Estimated Taxes</span>
+<span class="text-on-surface">$122.40</span>
+</div>
+<div class="flex justify-between items-baseline pt-4 border-t border-outline-variant">
+<span class="font-label-lg text-label-lg uppercase text-primary">Total</span>
+<span class="font-headline-sm text-headline-sm text-primary" id="summary-total">$1,652.40</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<div class="pt-2 space-y-3">
+<button class="w-full bg-primary text-on-primary py-4 px-7 rounded-none font-label-lg text-label-lg uppercase tracking-widest hover:bg-primary-container transition-colors duration-200 flex items-center justify-center gap-2" form="checkout-form" id="complete-order-btn" type="submit">
+<span>Complete Order</span>
+</button>
+<p class="hidden font-body-sm text-body-sm text-primary text-center py-2 border border-primary bg-surface-container-lowest" id="order-feedback"></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+            By completing your order, you agree to ATELIER NOIR's Terms of Use and Privacy Policy.
+          </p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Shared Footer -->
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-16">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<p class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 ATELIER NOIR. All rights reserved.</p>
+<nav aria-label="Footer navigation" class="flex flex-wrap justify-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Client Service</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Shipping &amp; Returns</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Terms of Use</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    const baseSubtotal = 1530.00;
+    const baseTax = 122.40;
+
+    function updateShipping(cost) {
+      const shippingEl = document.getElementById('summary-shipping');
+      const totalEl = document.getElementById('summary-total');
+      shippingEl.textContent = cost === 0 ? 'Free' : '$' + cost.toFixed(2);
+      const total = baseSubtotal + baseTax + cost;
+      totalEl.textContent = '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+        const label = document.querySelector(`label[for="${radio.id}"]`);
+        if (radio.checked) {
+          label.classList.remove('border-outline-variant');
+          label.classList.add('border-primary');
+        } else {
+          label.classList.remove('border-primary');
+          label.classList.add('border-outline-variant');
+        }
+      });
+    }
+
+    function selectExpress(method) {
+      const feedback = document.getElementById('order-feedback');
+      feedback.textContent = `Initializing ${method} secure session...`;
+      feedback.classList.remove('hidden');
+      setTimeout(() => {
+        feedback.textContent = `${method} authorized. Ready to confirm.`;
+      }, 900);
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('complete-order-btn');
+      const feedback = document.getElementById('order-feedback');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Processing Order...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span>Order Confirmed</span>';
+        feedback.textContent = 'Thank you. Your ATELIER NOIR order #AN-84920 has been confirmed.';
+        feedback.classList.remove('hidden');
+      }, 1000);
+    }
+  </script>
+</body></html>

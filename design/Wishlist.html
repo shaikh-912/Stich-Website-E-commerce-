@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Items — ATELIER NOIR</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#848484",
+            "on-primary-fixed": "#1b1b1b",
+            "on-secondary-fixed-variant": "#474747",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-error": "#ffffff",
+            "surface-bright": "#f9f9f9",
+            "on-primary-fixed-variant": "#474747",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#4c4546",
+            "secondary-container": "#e2e2e2",
+            "on-secondary": "#ffffff",
+            "primary-container": "#1b1b1b",
+            "primary": "#000000",
+            "surface-variant": "#e2e2e2",
+            "primary-fixed": "#e2e2e2",
+            "tertiary": "#000000",
+            "primary-fixed-dim": "#c6c6c6",
+            "tertiary-container": "#1b1b1b",
+            "background": "#f9f9f9",
+            "on-background": "#1a1c1c",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2f3131",
+            "surface-tint": "#5e5e5e",
+            "surface": "#f9f9f9",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-container": "#eeeeee",
+            "on-secondary-container": "#646464",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "inverse-on-surface": "#f1f1f1",
+            "surface-container-high": "#e8e8e8",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#848484",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-dim": "#dadada",
+            "secondary": "#5e5e5e",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "surface-container-low": "#f3f3f3",
+            "outline": "#7e7576",
+            "outline-variant": "#cfc4c5",
+            "inverse-primary": "#c6c6c6",
+            "secondary-fixed": "#e2e2e2",
+            "on-tertiary-fixed": "#1b1b1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-lg": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "4rem"
+          },
+          "fontFamily": {
+            "label-sm": ["DM Sans"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-sm": ["DM Sans"],
+            "body-md": ["DM Sans"],
+            "headline-xl": ["Playfair Display"],
+            "label-lg": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-sm": ["Playfair Display"],
+            "headline-xl-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "label-md": ["DM Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.12em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-4">
+<a class="text-headline-md font-headline-md tracking-tight text-primary dark:text-inverse-primary uppercase font-bold" href="#">
+        ATELIER NOIR
+      </a>
+<nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">New Arrivals</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Dresses</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Outerwear</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Knitwear</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Tailoring</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Editorial</a>
+</nav>
+<div class="flex items-center gap-5">
+<div class="hidden md:flex items-center border-b border-outline-variant focus-within:border-primary transition-colors duration-200 pb-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2" data-icon="search">search</span>
+<input aria-label="Search" class="bg-transparent border-none p-0 text-body-sm font-body-sm text-primary placeholder:text-on-surface-variant focus:ring-0 w-28 lg:w-36" placeholder="Search" type="search"/>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Saved Items" class="relative text-primary dark:text-inverse-primary transition-colors duration-200 active:opacity-80" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<button aria-label="Shopping Bag" class="relative text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" id="bag-trigger" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<span class="hidden absolute -top-1.5 -right-2 bg-primary text-on-primary text-label-sm font-label-sm w-4 h-4 flex items-center justify-center rounded-full" id="bag-count">0</span>
+</button>
+<button aria-label="Account" class="text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-16">
+<!-- Wishlist Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-outline-variant pb-6 mb-10 gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
+          Saved Items
+        </h1>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mt-2" id="item-count-label">
+          6 Pieces
+        </p>
+</div>
+<div class="flex items-center gap-6">
+<button class="font-label-lg text-label-lg uppercase text-primary border-b border-primary pb-0.5 hover:opacity-70 transition-opacity duration-200" id="move-all-btn" type="button">
+          Move All to Bag
+        </button>
+</div>
+</div>
+<!-- 4-Column Product Grid -->
+<section aria-label="Saved Items Grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12" id="wishlist-grid">
+<!-- Card 1 -->
+<article class="wishlist-card flex flex-col" data-id="1">
+<div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden group mb-4">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-alt="High-fashion editorial studio photograph of a tailored black wool-silk single-breasted blazer worn by a female model against a minimalist off-white gallery backdrop. Soft, diffused natural lighting highlights the crisp architectural lapels and matte wool texture. Monochrome black and white aesthetic with quiet luxury restraint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxYrHKc8u8vyas6GTrkj0VXaKH69tyY_14OcYxRCoaFUigvtJ8860wOny8LtDU-eb8Z_YjBw5aLoH_QexeHsxp83sjiO4W6wVxa2fM8btAAzspT4W1VInnahGG7d7GlVEVLuFS5kdY-RclpxFRvRDnHH5oMQlEtWjdrgNZAfeF4mVRGMRJ_l2BbkVv5Jc9j4tUWNsAxHiamKQlUMEkb6sQDiuRPW_pzluzsJMES2E"/>
+<button aria-label="Remove from wishlist" class="remove-btn absolute top-3 right-3 w-8 h-8 bg-surface-container-lowest/90 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h2 class="font-body-md text-body-md text-primary">Wool-Silk Tailored Blazer</h2>
+<span class="font-body-md text-body-md text-secondary shrink-0">$1,250</span>
+</div>
+<div class="mt-3 mb-4">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Size</span>
+<div class="grid grid-cols-4 gap-1.5 size-selector">
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">XS</button>
+<button class="size-btn border border-primary bg-primary text-on-primary py-1.5 font-label-md text-label-md transition-colors" type="button">S</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">M</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">L</button>
+</div>
+</div>
+</div>
+<button class="move-to-bag-btn w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase py-3.5 hover:bg-primary-container transition-colors duration-200" type="button">
+            Move to Bag
+          </button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="wishlist-card flex flex-col" data-id="2">
+<div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden group mb-4">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-alt="Minimalist luxury fashion lookbook photograph of a draped black bias-cut silk midi dress on a female model in a serene, high-key white studio. Subtle shadows emphasize the fluid liquid-like sheen of the silk fabric. Strict monochrome palette, editorial clarity, and timeless silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdWklfYXZ9-x6S0eQBKwpbBJpDL9sBByOS1Ss2OfXAt0NN_yjIwQDonvOoWi1J7PGPTbh5vfIjNh9fn_3nDX0GUWoRTQWfUcSSW1TckGrSSshYg_dzGcsqCq64gWC-ucq5yDyxwxWoir6Bq9LpKY2m0xgK0hgAk3Bd3Mr91vVdzy5C_raEn1YHqbcN8yKxqHoDvHIbJnNDHErvUu8i-5wqRax9RE3GKI5tfCalcOk"/>
+<button aria-label="Remove from wishlist" class="remove-btn absolute top-3 right-3 w-8 h-8 bg-surface-container-lowest/90 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h2 class="font-body-md text-body-md text-primary">Draped Silk Midi Dress</h2>
+<span class="font-body-md text-body-md text-secondary shrink-0">$980</span>
+</div>
+<div class="mt-3 mb-4">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Size</span>
+<div class="grid grid-cols-4 gap-1.5 size-selector">
+<button class="size-btn border border-primary bg-primary text-on-primary py-1.5 font-label-md text-label-md transition-colors" type="button">XS</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">S</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">M</button>
+<button class="border border-outline-variant py-1.5 font-label-md text-label-md text-on-tertiary-container line-through cursor-not-allowed" disabled="" type="button">L</button>
+</div>
+</div>
+</div>
+<button class="move-to-bag-btn w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase py-3.5 hover:bg-primary-container transition-colors duration-200" type="button">
+            Move to Bag
+          </button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="wishlist-card flex flex-col" data-id="3">
+<div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden group mb-4">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-alt="Editorial fashion portrait of a woman wearing an oversized charcoal-black ribbed cashmere turtleneck sweater against a pure light-gray studio wall. Soft directional lighting reveals the fine, plush knit texture. High-contrast monochrome aesthetic, understated elegance, and modern minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtpPGGkOGVijo84o8LlAToxRUwl6GT-P_aHG-TSB0p5_4_XV9qRwXbf587ifwavzfAdVDxMSf8Cp5Iy9K2S-yjkzjM1SFyHVR4oCDeqTLAALFqffPSPgahVjwTafSZFfTBhqjalb7tq4VYpvPxdOgQKEdXrNVHW_uJ8e3ePr3ihc_HTps4c7WLjU5BH33s5I6NZyT0GDeFENJ1iCxQhOy2kzkLjqQiz4gpOtej1jo"/>
+<button aria-label="Remove from wishlist" class="remove-btn absolute top-3 right-3 w-8 h-8 bg-surface-container-lowest/90 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h2 class="font-body-md text-body-md text-primary">Cashmere Turtleneck Knit</h2>
+<span class="font-body-md text-body-md text-secondary shrink-0">$690</span>
+</div>
+<div class="mt-3 mb-4">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Size</span>
+<div class="grid grid-cols-4 gap-1.5 size-selector">
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">XS</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">S</button>
+<button class="size-btn border border-primary bg-primary text-on-primary py-1.5 font-label-md text-label-md transition-colors" type="button">M</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">L</button>
+</div>
+</div>
+</div>
+<button class="move-to-bag-btn w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase py-3.5 hover:bg-primary-container transition-colors duration-200" type="button">
+            Move to Bag
+          </button>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="wishlist-card flex flex-col" data-id="4">
+<div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden group mb-4">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-alt="Full-length studio fashion photograph of a structured black double-breasted gabardine trench coat worn by a female model in a minimalist architectural space. Crisp studio lighting accentuates the storm flap, belted waist, and sharp tailoring. Monochrome black-and-white editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdHKyayv91faQBN5uhIrHZkel-yD2RtKLDCDSQvSZkIvGmOIeXGM3XBNoo2LjrxrRjBjhC5jF8V-rfRLBKs2fN_wlgSbbeROJzDX2tVm9-JkFI-9B62NmBj57M63EV-JDlUjIb0uyXICZMQ9EYqedrYK1GFYqigQEtpo7fj5tV0nKQQRZKOIloretKbpKnbbrXB8djYeUmlnlMWQRVBtjHlVFH7yv5K6dtWg5nVRU"/>
+<button aria-label="Remove from wishlist" class="remove-btn absolute top-3 right-3 w-8 h-8 bg-surface-container-lowest/90 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h2 class="font-body-md text-body-md text-primary">Double-Breasted Trench Coat</h2>
+<span class="font-body-md text-body-md text-secondary shrink-0">$1,650</span>
+</div>
+<div class="mt-3 mb-4">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Size</span>
+<div class="grid grid-cols-4 gap-1.5 size-selector">
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">XS</button>
+<button class="size-btn border border-primary bg-primary text-on-primary py-1.5 font-label-md text-label-md transition-colors" type="button">S</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">M</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">L</button>
+</div>
+</div>
+</div>
+<button class="move-to-bag-btn w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase py-3.5 hover:bg-primary-container transition-colors duration-200" type="button">
+            Move to Bag
+          </button>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="wishlist-card flex flex-col" data-id="5">
+<div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden group mb-4">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-alt="Clean editorial studio photograph of high-waisted black pleated wide-leg wool trousers styled with minimal leather loafers against a stark white background. Diffused daylight highlights the deep front pleats and fluid drape. High-fashion monochrome aesthetic with architectural precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXEYsOLOG1SrJn08bCwUnjAloz9cfsxDYbjKun0BtJi_PtqdFX4qn2IWbVXmFFKa2Nz84GwQK_aocIssEmWPjT4NHF4UPRHNMUwaa4uulfReFR1mJhwybQGLQmjk1H4lNP7EUeHPNw-Zik5zvdaHXrkca2Y-xo1w00lhNd22I2xibTMNq6HdMf6Jp6BajsY3dWP1zk9oc8vLsgRpPp2pvdDOaqhoKmCrpNIVA7hN0"/>
+<button aria-label="Remove from wishlist" class="remove-btn absolute top-3 right-3 w-8 h-8 bg-surface-container-lowest/90 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h2 class="font-body-md text-body-md text-primary">Pleated Wide-Leg Trousers</h2>
+<span class="font-body-md text-body-md text-secondary shrink-0">$580</span>
+</div>
+<div class="mt-3 mb-4">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Size</span>
+<div class="grid grid-cols-4 gap-1.5 size-selector">
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">XS</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">S</button>
+<button class="size-btn border border-primary bg-primary text-on-primary py-1.5 font-label-md text-label-md transition-colors" type="button">M</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">L</button>
+</div>
+</div>
+</div>
+<button class="move-to-bag-btn w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase py-3.5 hover:bg-primary-container transition-colors duration-200" type="button">
+            Move to Bag
+          </button>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="wishlist-card flex flex-col" data-id="6">
+<div class="relative aspect-[3/4] bg-surface-container-low overflow-hidden group mb-4">
+<img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-alt="Minimalist fashion lookbook photograph of a crisp ivory-white asymmetric cotton poplin shirt with elongated cuffs worn by a female model against a light neutral studio wall. Soft natural lighting creates subtle sculptural folds. Pure monochrome editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeRJCYVBe5RFSJDMvF0HsgWMyTSNZhIHeI1xwW_mUdPYiS-9oE1NPws-geh68RF7Zzc4GEc4u8OXGUaBvWtlhbP7WGhKdfcMLIXtNYV25MaHwXF0VbQliMVE_Ly8FauJyHcinrDrL-92JzefHtRZ6_Ll-CSud9s4UkuhtezXT5s1dX6Hb2ZmfjMu6HV340jshKicFYYE_JxXrhHxDEZiq85ZNv6QXpR21w9t6td-I"/>
+<button aria-label="Remove from wishlist" class="remove-btn absolute top-3 right-3 w-8 h-8 bg-surface-container-lowest/90 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex flex-col flex-1 justify-between">
+<div>
+<div class="flex justify-between items-start gap-2">
+<h2 class="font-body-md text-body-md text-primary">Asymmetric Poplin Shirt</h2>
+<span class="font-body-md text-body-md text-secondary shrink-0">$420</span>
+</div>
+<div class="mt-3 mb-4">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-2">Size</span>
+<div class="grid grid-cols-4 gap-1.5 size-selector">
+<button class="border border-outline-variant py-1.5 font-label-md text-label-md text-on-tertiary-container line-through cursor-not-allowed" disabled="" type="button">XS</button>
+<button class="size-btn border border-primary bg-primary text-on-primary py-1.5 font-label-md text-label-md transition-colors" type="button">S</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">M</button>
+<button class="size-btn border border-outline-variant py-1.5 font-label-md text-label-md text-primary hover:border-primary transition-colors" type="button">L</button>
+</div>
+</div>
+</div>
+<button class="move-to-bag-btn w-full bg-primary text-on-primary font-label-lg text-label-lg uppercase py-3.5 hover:bg-primary-container transition-colors duration-200" type="button">
+            Move to Bag
+          </button>
+</div>
+</article>
+</section>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-24 text-center max-w-md mx-auto" id="empty-state">
+<p class="font-headline-md text-headline-md text-primary mb-3">Your Saved Items list is empty</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Curate your personal edit by saving pieces from our latest collections.</p>
+<a class="inline-block bg-primary text-on-primary font-label-lg text-label-lg uppercase px-8 py-3.5 hover:bg-primary-container transition-colors duration-200" href="#">
+        Explore New Arrivals
+      </a>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-8 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 ATELIER NOIR. All rights reserved.
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Client Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Shipping &amp; Returns</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Terms of Use</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:opacity-80" href="#">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('wishlist-grid');
+      const countLabel = document.getElementById('item-count-label');
+      const emptyState = document.getElementById('empty-state');
+      const moveAllBtn = document.getElementById('move-all-btn');
+      const bagCountEl = document.getElementById('bag-count');
+      let bagCount = 0;
+
+      function updateCount() {
+        const cards = grid.querySelectorAll('.wishlist-card');
+        const count = cards.length;
+        countLabel.textContent = `${count} ${count === 1 ? 'Piece' : 'Pieces'}`;
+        if (count === 0) {
+          grid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          moveAllBtn.classList.add('hidden');
+        }
+      }
+
+      function incrementBag(amount = 1) {
+        bagCount += amount;
+        bagCountEl.textContent = bagCount;
+        bagCountEl.classList.remove('hidden');
+      }
+
+      // Size selector interaction
+      grid.addEventListener('click', (e) => {
+        const sizeBtn = e.target.closest('.size-btn');
+        if (sizeBtn) {
+          const selector = sizeBtn.closest('.size-selector');
+          selector.querySelectorAll('.size-btn').forEach(btn => {
+            btn.classList.remove('border-primary', 'bg-primary', 'text-on-primary');
+            btn.classList.add('border-outline-variant', 'text-primary');
+          });
+          sizeBtn.classList.remove('border-outline-variant', 'text-primary');
+          sizeBtn.classList.add('border-primary', 'bg-primary', 'text-on-primary');
+        }
+
+        // Remove from wishlist
+        const removeBtn = e.target.closest('.remove-btn');
+        if (removeBtn) {
+          const card = removeBtn.closest('.wishlist-card');
+          card.style.opacity = '0';
+          card.style.transition = 'opacity 200ms ease';
+          setTimeout(() => {
+            card.remove();
+            updateCount();
+          }, 200);
+        }
+
+        // Move to Bag
+        const moveBtn = e.target.closest('.move-to-bag-btn');
+        if (moveBtn) {
+          incrementBag(1);
+          moveBtn.textContent = 'Added to Bag';
+          moveBtn.classList.add('bg-primary-container');
+          setTimeout(() => {
+            moveBtn.textContent = 'Move to Bag';
+            moveBtn.classList.remove('bg-primary-container');
+          }, 1500);
+        }
+      });
+
+      // Move All to Bag
+      moveAllBtn.addEventListener('click', () => {
+        const cards = grid.querySelectorAll('.wishlist-card');
+        if (cards.length > 0) {
+          incrementBag(cards.length);
+          moveAllBtn.textContent = 'All Moved to Bag';
+          setTimeout(() => {
+            moveAllBtn.textContent = 'Move All to Bag';
+          }, 1800);
+        }
+      });
+    });
+  </script>
+</body></html>
